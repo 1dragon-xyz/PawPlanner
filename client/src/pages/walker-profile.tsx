@@ -75,9 +75,13 @@ export default function WalkerProfile() {
             <Card>
               <CardContent className="p-8">
                 <div className="flex items-start space-x-6 mb-6">
-                  <Avatar className="w-24 h-24">
-                    <AvatarImage src={walker.user.profileImage || ""} alt={walker.user.fullName} />
-                    <AvatarFallback className="text-2xl">
+                  <Avatar className="w-24 h-24 flex-shrink-0">
+                    <AvatarImage 
+                      src={walker.user.profileImage || ""} 
+                      alt={walker.user.fullName}
+                      className="object-cover"
+                    />
+                    <AvatarFallback className="text-2xl bg-blue-100 text-blue-600 font-semibold">
                       {walker.user.fullName.split(' ').map(n => n[0]).join('').toUpperCase()}
                     </AvatarFallback>
                   </Avatar>

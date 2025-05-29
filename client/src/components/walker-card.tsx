@@ -39,9 +39,13 @@ export default function WalkerCard({ walker }: WalkerCardProps) {
       
       <div className="p-4 sm:p-6">
         <div className="flex items-start space-x-3 sm:space-x-4 mb-4">
-          <Avatar className="w-12 h-12">
-            <AvatarImage src={walker.user.profileImage || ""} alt={walker.user.fullName} />
-            <AvatarFallback>
+          <Avatar className="w-14 h-14 flex-shrink-0">
+            <AvatarImage 
+              src={walker.user.profileImage || ""} 
+              alt={walker.user.fullName}
+              className="object-cover"
+            />
+            <AvatarFallback className="bg-blue-100 text-blue-600 font-semibold">
               {walker.user.fullName.split(' ').map(n => n[0]).join('').toUpperCase()}
             </AvatarFallback>
           </Avatar>
