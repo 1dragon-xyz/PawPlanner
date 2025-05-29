@@ -58,6 +58,7 @@ export default function Home() {
           <h2 className="text-3xl font-bold text-gray-900">Dog walkers near you</h2>
           <div className="flex items-center space-x-4">
             <Button variant="outline" size="sm">
+              <span className="sm:hidden">Filter</span>
               <span className="hidden sm:inline">Filters</span>
             </Button>
           </div>

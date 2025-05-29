@@ -74,8 +74,8 @@ export default function WalkerProfile() {
           <div className="lg:col-span-2">
             <Card>
               <CardContent className="p-8">
-                <div className="flex items-start space-x-6 mb-6">
-                  <Avatar className="w-24 h-24 flex-shrink-0">
+                <div className="flex flex-col sm:flex-row items-start space-y-4 sm:space-y-0 sm:space-x-6 mb-6">
+                  <Avatar className="w-24 h-24 flex-shrink-0 mx-auto sm:mx-0">
                     <AvatarImage 
                       src={walker.user.profileImage || ""} 
                       alt={walker.user.fullName}
@@ -86,27 +86,27 @@ export default function WalkerProfile() {
                     </AvatarFallback>
                   </Avatar>
                   
-                  <div className="flex-1">
-                    <div className="flex items-center space-x-3 mb-2">
-                      <h1 className="text-3xl font-bold text-gray-900">{walker.user.fullName}</h1>
+                  <div className="flex-1 text-center sm:text-left w-full">
+                    <div className="flex flex-col sm:flex-row sm:items-center space-y-2 sm:space-y-0 sm:space-x-3 mb-2">
+                      <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 break-words">{walker.user.fullName}</h1>
                       {walker.verified && (
-                        <Badge variant="secondary" className="bg-green-100 text-green-800">
+                        <Badge variant="secondary" className="bg-green-100 text-green-800 self-center sm:self-auto">
                           <Shield className="w-3 h-3 mr-1" />
                           Verified
                         </Badge>
                       )}
                     </div>
                     
-                    <div className="flex items-center space-x-4 mb-3">
-                      <div className="flex items-center">
+                    <div className="flex flex-col sm:flex-row sm:items-center space-y-2 sm:space-y-0 sm:space-x-4 mb-3">
+                      <div className="flex items-center justify-center sm:justify-start">
                         <Star className="w-5 h-5 text-yellow-400 fill-current" />
                         <span className="ml-1 font-semibold">{walker.rating}</span>
                         <span className="ml-1 text-gray-600">({walker.totalReviews} reviews)</span>
                       </div>
                       
-                      <div className="flex items-center text-gray-600">
+                      <div className="flex items-center justify-center sm:justify-start text-gray-600">
                         <MapPin className="w-4 h-4 mr-1" />
-                        <span>{walker.serviceArea}</span>
+                        <span className="break-words">{walker.serviceArea}</span>
                       </div>
                     </div>
                     
