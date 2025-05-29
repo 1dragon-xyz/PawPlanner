@@ -27,7 +27,7 @@ export default function Header() {
   const navigation = [
     { name: "Find Walkers", href: "/", current: location === "/" },
     { name: "Services", href: "#services", current: false },
-    { name: "Tips & Training", href: "#tips", current: false },
+    { name: "Tips & Training", href: "/tips", current: location === "/tips" },
   ];
 
   return (
@@ -77,7 +77,11 @@ export default function Header() {
               </Badge>
             </Button>
             
-            <Button variant="ghost" size="sm">
+            <Button 
+              variant="ghost" 
+              size="sm"
+              onClick={() => setLocation("/profile")}
+            >
               <User className="h-5 w-5" />
             </Button>
             
@@ -137,7 +141,14 @@ export default function Header() {
                       <Badge variant="destructive" className="ml-auto">2</Badge>
                     </Button>
                     
-                    <Button variant="outline" className="w-full justify-start">
+                    <Button 
+                      variant="outline" 
+                      className="w-full justify-start"
+                      onClick={() => {
+                        setLocation("/profile");
+                        setMobileMenuOpen(false);
+                      }}
+                    >
                       <User className="h-4 w-4 mr-2" />
                       Profile
                     </Button>

@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -6,6 +7,7 @@ import { ArrowRight, BookOpen } from "lucide-react";
 import type { TrainingTip } from "@shared/schema";
 
 export default function TrainingTips() {
+  const [, setLocation] = useLocation();
   const { data: tips = [], isLoading } = useQuery<TrainingTip[]>({
     queryKey: ["/api/training-tips"],
   });
@@ -78,7 +80,10 @@ export default function TrainingTips() {
                 <p className="text-sm text-gray-600 mb-4 line-clamp-3">
                   {tip.excerpt}
                 </p>
-                <button className="text-blue-600 hover:text-blue-700 text-sm font-medium flex items-center group">
+                <button 
+                  onClick={() => setLocation("/tips")}
+                  className="text-blue-600 hover:text-blue-700 text-sm font-medium flex items-center group"
+                >
                   Read more 
                   <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
                 </button>
@@ -88,7 +93,10 @@ export default function TrainingTips() {
         </div>
         
         <div className="text-center mt-12">
-          <Button className="bg-amber-500 hover:bg-amber-600 text-white px-8 py-3 font-medium">
+          <Button 
+            onClick={() => setLocation("/tips")}
+            className="bg-amber-500 hover:bg-amber-600 text-white px-8 py-3 font-medium"
+          >
             View All Training Tips
           </Button>
         </div>
