@@ -8,6 +8,8 @@ import Home from "@/pages/home";
 import WalkerProfile from "@/pages/walker-profile";
 import Booking from "@/pages/booking";
 import BookingConfirmation from "@/pages/booking-confirmation";
+import Profile from "@/pages/profile";
+import Tips from "@/pages/tips";
 
 function Router() {
   return (
@@ -16,6 +18,8 @@ function Router() {
       <Route path="/walker/:id" component={WalkerProfile} />
       <Route path="/booking" component={Booking} />
       <Route path="/booking-confirmation" component={BookingConfirmation} />
+      <Route path="/profile" component={Profile} />
+      <Route path="/tips" component={Tips} />
       <Route component={NotFound} />
     </Switch>
   );
