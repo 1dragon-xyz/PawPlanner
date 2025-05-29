@@ -1,4 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
+import { useLocation } from "wouter";
+import { useEffect } from "react";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { Button } from "@/components/ui/button";
@@ -8,9 +10,15 @@ import { BookOpen, Clock, ArrowRight } from "lucide-react";
 import type { TrainingTip } from "@shared/schema";
 
 export default function Tips() {
+  const [, setLocation] = useLocation();
   const { data: tips = [], isLoading } = useQuery<TrainingTip[]>({
     queryKey: ["/api/training-tips"],
   });
+
+  // Scroll to top when component mounts
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   if (isLoading) {
     return (
@@ -48,24 +56,39 @@ export default function Tips() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {tips.map((tip) => (
-            <Card key={tip.id} className="hover:shadow-lg transition-shadow duration-300">
-              <CardContent className="p-6">
-                <div className="flex items-start justify-between mb-4">
-                  <div className="flex items-center space-x-2">
-                    <Badge variant="secondary" className="bg-blue-100 text-blue-600">
-                      <BookOpen className="w-3 h-3 mr-1" />
-                      {tip.category}
-                    </Badge>
-                    <Badge variant="outline" className="text-gray-500">
-                      <Clock className="w-3 h-3 mr-1" />
-                      {tip.readTime} min read
-                    </Badge>
-                  </div>
+            <Card 
+              key={tip.id} 
+              className="hover:shadow-lg transition-shadow duration-300 cursor-pointer group overflow-hidden"
+              onClick={() => setLocation(`/tip/${tip.id}`)}
+            >
+              <div className="relative h-48 bg-gradient-to-br from-blue-100 to-green-100">
+                <img 
+                  src={tip.imageUrl || `https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=600&h=400&fit=crop&auto=format`} 
+                  alt={tip.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                  onError={(e) => {
+                    const target = e.target as HTMLImageElement;
+                    target.src = `https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=600&h=400&fit=crop&auto=format`;
+                  }}
+                />
+                <div className="absolute top-3 left-3">
+                  <Badge variant="secondary" className="bg-white/90 text-gray-700">
+                    <BookOpen className="w-3 h-3 mr-1" />
+                    {tip.category}
+                  </Badge>
                 </div>
-
-                <h3 className="text-xl font-semibold text-gray-900 mb-3">
+                <div className="absolute top-3 right-3">
+                  <Badge variant="outline" className="bg-white/90 text-gray-600">
+                    <Clock className="w-3 h-3 mr-1" />
+                    {tip.readTime} min read
+                  </Badge>
+                </div>
+              </div>
+              
+              <CardContent className="p-6">
+                <h3 className="text-xl font-semibold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors">
                   {tip.title}
                 </h3>
                 
@@ -73,10 +96,10 @@ export default function Tips() {
                   {tip.excerpt}
                 </p>
 
-                <Button variant="ghost" className="p-0 h-auto font-medium text-blue-600 hover:text-blue-700">
+                <div className="text-blue-600 hover:text-blue-700 font-medium flex items-center group">
                   Read more
-                  <ArrowRight className="w-4 h-4 ml-1" />
-                </Button>
+                  <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
+                </div>
               </CardContent>
             </Card>
           ))}
