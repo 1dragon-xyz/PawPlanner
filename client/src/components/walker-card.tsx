@@ -21,9 +21,9 @@ export default function WalkerCard({ walker }: WalkerCardProps) {
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 hover:scale-[1.02] border border-gray-100 overflow-hidden">
+    <div className="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 hover:scale-[1.02] border border-gray-100 overflow-hidden touch-manipulation">
       {/* Profile Image */}
-      <div className="relative h-48 bg-gradient-to-br from-blue-100 to-green-100">
+      <div className="relative h-40 sm:h-48 bg-gradient-to-br from-blue-100 to-green-100">
         <img 
           src={`https://images.unsplash.com/photo-1601758228041-f3b2795255f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600&q=80`}
           alt="Dog walker with happy dog"

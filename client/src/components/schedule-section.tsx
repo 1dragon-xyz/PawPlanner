@@ -56,11 +56,11 @@ export default function ScheduleSection() {
             </div>
           </CardHeader>
           
-          <CardContent className="space-y-8">
+          <CardContent className="space-y-6 sm:space-y-8">
             {/* Quick Booking Section */}
             <div>
               <h3 className="text-lg font-semibold mb-4">Quick Booking</h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
                 <div>
                   <Label htmlFor="schedule-date">Date</Label>
                   <Input
@@ -106,15 +106,15 @@ export default function ScheduleSection() {
             {/* Available Time Slots */}
             <div>
               <h3 className="text-lg font-semibold mb-4">Popular Time Slots</h3>
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+              <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-3 mb-6">
                 {timeSlots.map((slot) => (
                   <button
                     key={slot.id}
                     onClick={() => handleSlotSelect(slot.id)}
-                    className={`p-4 rounded-xl text-center transition-all duration-200 border-2 ${
+                    className={`p-3 sm:p-4 rounded-xl text-center transition-all duration-200 border-2 touch-manipulation ${
                       selectedSlot === slot.id
                         ? "border-blue-500 bg-blue-50"
-                        : "border-gray-200 bg-gray-50 hover:bg-blue-50 hover:border-blue-300"
+                        : "border-gray-200 bg-gray-50 hover:bg-blue-50 hover:border-blue-300 active:bg-blue-100"
                     }`}
                   >
                     <div className="text-sm font-medium text-gray-600 mb-1">{slot.day}</div>
@@ -153,7 +153,7 @@ export default function ScheduleSection() {
             </div>
 
             {/* Schedule Benefits */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-6 border-t">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t">
               <div className="text-center p-4">
                 <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
                   <Calendar className="w-6 h-6 text-green-600" />
