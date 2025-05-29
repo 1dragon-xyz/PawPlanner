@@ -18,9 +18,9 @@ export default function SearchForm({ onSearch }: SearchFormProps) {
   };
 
   return (
-    <div className="bg-white rounded-xl p-6 shadow-xl">
+    <div className="bg-white rounded-xl p-4 sm:p-6 shadow-xl">
       <form onSubmit={handleSubmit}>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div>
             <Label htmlFor="location" className="block text-sm font-medium text-gray-700 mb-2">
               Location
@@ -55,10 +55,11 @@ export default function SearchForm({ onSearch }: SearchFormProps) {
             </div>
           </div>
           
-          <div className="flex items-end">
-            <Button type="submit" className="w-full bg-amber-500 hover:bg-amber-600 text-white font-medium">
+          <div className="flex items-end sm:col-span-2 lg:col-span-1">
+            <Button type="submit" className="w-full bg-amber-500 hover:bg-amber-600 text-white font-medium touch-manipulation">
               <Search className="w-4 h-4 mr-2" />
-              Search Walkers
+              <span className="hidden sm:inline">Search Walkers</span>
+              <span className="sm:hidden">Search</span>
             </Button>
           </div>
         </div>

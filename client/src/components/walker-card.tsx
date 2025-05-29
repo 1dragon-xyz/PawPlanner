@@ -37,8 +37,8 @@ export default function WalkerCard({ walker }: WalkerCardProps) {
         </div>
       </div>
       
-      <div className="p-6">
-        <div className="flex items-start space-x-4 mb-4">
+      <div className="p-4 sm:p-6">
+        <div className="flex items-start space-x-3 sm:space-x-4 mb-4">
           <Avatar className="w-12 h-12">
             <AvatarImage src={walker.user.profileImage || ""} alt={walker.user.fullName} />
             <AvatarFallback>
@@ -92,18 +92,18 @@ export default function WalkerCard({ walker }: WalkerCardProps) {
           </div>
         </div>
         
-        <div className="flex space-x-2">
+        <div className="flex flex-col sm:flex-row gap-2">
           <Button 
             variant="outline" 
             size="sm" 
-            className="flex-1"
+            className="flex-1 touch-manipulation"
             onClick={handleViewProfile}
           >
             View Profile
           </Button>
           <Button 
             size="sm" 
-            className="flex-1"
+            className="flex-1 touch-manipulation"
             disabled={!walker.isAvailable}
             onClick={handleBookNow}
           >
