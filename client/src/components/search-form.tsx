@@ -50,7 +50,7 @@ export default function SearchForm({ onSearch }: SearchFormProps) {
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
                 min={new Date().toISOString().split('T')[0]}
-                className="pl-10"
+                className="pl-10 text-gray-900 [&::-webkit-datetime-edit]:text-gray-900 [&::-webkit-calendar-picker-indicator]:text-gray-900"
               />
             </div>
           </div>

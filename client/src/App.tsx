@@ -10,6 +10,7 @@ import Booking from "@/pages/booking";
 import BookingConfirmation from "@/pages/booking-confirmation";
 import Profile from "@/pages/profile";
 import Tips from "@/pages/tips";
+import TipDetail from "@/pages/tip-detail";
 
 function Router() {
   return (
@@ -20,6 +21,7 @@ function Router() {
       <Route path="/booking-confirmation" component={BookingConfirmation} />
       <Route path="/profile" component={Profile} />
       <Route path="/tips" component={Tips} />
+      <Route path="/tip/:id" component={TipDetail} />
       <Route component={NotFound} />
     </Switch>
   );

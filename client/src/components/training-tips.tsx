@@ -48,19 +48,21 @@ export default function TrainingTips() {
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {tips.slice(0, 4).map((tip) => (
-            <Card key={tip.id} className="overflow-hidden hover:shadow-lg transition-shadow cursor-pointer group">
+            <Card 
+              key={tip.id} 
+              className="overflow-hidden hover:shadow-lg transition-shadow cursor-pointer group"
+              onClick={() => setLocation(`/tip/${tip.id}`)}
+            >
               <div className="relative h-40 bg-gradient-to-br from-blue-100 to-green-100">
-                {tip.imageUrl ? (
-                  <img 
-                    src={tip.imageUrl} 
-                    alt={tip.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center">
-                    <BookOpen className="w-12 h-12 text-gray-400" />
-                  </div>
-                )}
+                <img 
+                  src={tip.imageUrl || `https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=400&h=300&fit=crop&auto=format`} 
+                  alt={tip.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                  onError={(e) => {
+                    const target = e.target as HTMLImageElement;
+                    target.src = `https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=400&h=300&fit=crop&auto=format`;
+                  }}
+                />
                 <div className="absolute top-3 left-3">
                   <Badge variant="secondary" className="bg-white/90 text-gray-700">
                     {tip.category}
@@ -80,13 +82,10 @@ export default function TrainingTips() {
                 <p className="text-sm text-gray-600 mb-4 line-clamp-3">
                   {tip.excerpt}
                 </p>
-                <button 
-                  onClick={() => setLocation("/tips")}
-                  className="text-blue-600 hover:text-blue-700 text-sm font-medium flex items-center group"
-                >
+                <div className="text-blue-600 hover:text-blue-700 text-sm font-medium flex items-center group">
                   Read more 
                   <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
-                </button>
+                </div>
               </CardContent>
             </Card>
           ))}
