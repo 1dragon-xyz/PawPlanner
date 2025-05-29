@@ -73,13 +73,13 @@ export default function Booking() {
       const response = await apiRequest("POST", "/api/bookings", bookingData);
       return response.json();
     },
-    onSuccess: () => {
+    onSuccess: (newBooking) => {
       toast({
         title: "Booking Confirmed!",
         description: "Your dog walk has been scheduled successfully.",
       });
       queryClient.invalidateQueries({ queryKey: ["/api/bookings"] });
-      setLocation("/");
+      setLocation(`/booking-confirmation?booking=${newBooking.id}`);
     },
     onError: () => {
       toast({

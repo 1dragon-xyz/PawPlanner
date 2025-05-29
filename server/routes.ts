@@ -53,6 +53,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get booking by ID
+  app.get("/api/bookings/:id", async (req, res) => {
+    try {
+      const bookingId = parseInt(req.params.id);
+      const booking = await storage.getBookingWithDetails(bookingId);
+      
+      if (!booking) {
+        return res.status(404).json({ message: "Booking not found" });
+      }
+      
+      res.json(booking);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch booking" });
+    }
+  });
+
   // Get bookings by user
   app.get("/api/bookings/user/:userId", async (req, res) => {
     try {
